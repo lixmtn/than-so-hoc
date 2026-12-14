@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh Số · Đặt tên theo Thần số học</title>
+  <meta name="description" content="Gợi ý tên cho bé hài hòa với Số chủ đạo và biểu đồ ngày sinh theo Thần số học Pythagoras.">
+  <meta name="theme-color" content="#0d0b1f">
+  <meta property="og:title" content="Danh Số · Đặt tên theo Thần số học">
+  <meta property="og:description" content="Tìm cho bé một cái tên hài hòa với những con số của ngày chào đời.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d0b1f'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' text-anchor='middle' fill='%23e8c27a'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">Thần số học Pythagoras</p>
+    <h1>Danh <em>Số</em></h1>
+    <p class="lede">Tìm cho bé một cái tên hài hòa với những con số của ngày chào đời.</p>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Chế độ">
+      <button role="tab" id="tab-suggest" aria-controls="panel-suggest" aria-selected="true">Gợi ý tên</button>
+      <button role="tab" id="tab-analyze" aria-controls="panel-analyze" aria-selected="false" tabindex="-1">Phân tích một tên</button>
+    </div>
+
+    <section id="panel-suggest" class="panel card" role="tabpanel" aria-labelledby="tab-suggest">
+      <form id="form-suggest" novalidate>
+        <fieldset class="field">
+          <legend>Ngày sinh của bé</legend>
+          <div class="dob" data-dob></div>
+        </fieldset>
+
+        <div class="row">
+          <label class="field">
+            <span class="label">Họ</span>
+            <input name="ho" autocomplete="family-name" placeholder="Nguyễn" required>
+          </label>
+          <label class="field">
+            <span class="label">Tên đệm <span class="opt">không bắt buộc</span></span>
+            <input name="dem" placeholder="Để trống để gợi ý luôn">
+          </label>
+        </div>
+
+        <fieldset class="field">
+          <legend>Giới tính</legend>
+          <div class="seg">
+            <label><input type="radio" name="g" value="f" checked><span>Bé gái</span></label>
+            <label><input type="radio" name="g" value="m"><span>Bé trai</span></label>
+            <label><input type="radio" name="g" value="u"><span>Chưa biết</span></label>
+          </div>
+        </fieldset>
+
+        <p class="error" role="alert" hidden></p>
+        <button class="cta" type="submit">Khám phá tên hợp số <span aria-hidden="true">✦</span></button>
+      </form>
+    </section>
+
+    <section id="panel-analyze" class="panel card" role="tabpanel" aria-labelledby="tab-analyze" hidden>
+      <form id="form-analyze" novalidate>
+        <label class="field">
+          <span class="label">Họ và tên đầy đủ</span>
+          <input name="full" autocomplete="name" placeholder="Nguyễn Minh Anh" required>
+        </label>
+        <fieldset class="field">
+          <legend>Ngày sinh</legend>
+          <div class="dob" data-dob></div>
+        </fieldset>
+        <p class="error" role="alert" hidden></p>
+        <button class="cta" type="submit">Phân tích tên <span aria-hidden="true">✦</span></button>
+      </form>
+    </section>
+
+    <section id="saved" class="saved" hidden>
+      <h2 class="eyebrow">Tên đã lưu</h2>
+      <div class="saved-list"></div>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div id="profile"></div>
+
+      <div id="suggest-out">
+        <div class="names-head">
+          <div>
+            <h2>Những cái tên hợp số</h2>
+            <p class="muted" id="names-sub"></p>
+          </div>
+          <label class="filter">
+            <span class="sr-only">Lọc tên</span>
+            <input id="filter" type="search" placeholder="Lọc theo tên, ý nghĩa…">
+          </label>
+        </div>
+        <div id="names" class="names-grid"></div>
+        <p class="empty muted" hidden>Không có tên nào khớp bộ lọc.</p>
+        <button id="more" class="ghost" type="button">Xem thêm tên</button>
+      </div>
+
+      <div id="analyze-out" class="card detail-inline" hidden></div>
+    </section>
+
+    <section class="how card">
+      <h2>Cách Danh Số chấm điểm</h2>
+      <ol>
+        <li><b>Số chủ đạo</b> được tính từ tổng các chữ số trong ngày sinh, giữ lại số bậc thầy 11, 22, 33.</li>
+        <li>Mỗi chữ cái trong họ tên được quy ra số theo bảng Pythagoras (A=1, B=2 … I=9, J=1…). Tổng cả tên là <b>Số sứ mệnh</b>, tổng nguyên âm là <b>Số linh hồn</b>.</li>
+        <li>Tên được điểm cao khi Số sứ mệnh và Số linh hồn <b>cùng nhóm</b> với Số chủ đạo (1·5·7, 2·4·8, 3·6·9), và khi các chữ cái <b>bổ khuyết những số còn thiếu</b> trong biểu đồ ngày sinh.</li>
+      </ol>
+      <table class="letters" aria-label="Bảng quy đổi chữ cái">
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Danh Số mang tính tham khảo &amp; giải trí. Cái tên đẹp nhất là cái tên được đặt bằng tình yêu thương.</p>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-body"></div>
+  </dialog>
+
+  <div class="toast" role="status" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
