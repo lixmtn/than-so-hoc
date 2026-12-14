@@ -39,7 +39,7 @@
         <div class="row">
           <label class="field">
             <span class="label">Họ</span>
-            <input name="ho" autocomplete="family-name" placeholder="Nguyễn" required>
+            <input name="ho" autocomplete="family-name" placeholder="VD: Nguyễn" required>
           </label>
           <label class="field">
             <span class="label">Tên đệm <span class="opt">không bắt buộc</span></span>
@@ -56,22 +56,22 @@
           </div>
         </fieldset>
 
-        <p class="error" role="alert" hidden></p>
+        <p class="error" role="alert" id="err-suggest" hidden></p>
         <button class="cta" type="submit">Khám phá tên hợp số <span aria-hidden="true">✦</span></button>
       </form>
     </section>
 
     <section id="panel-analyze" class="panel card" role="tabpanel" aria-labelledby="tab-analyze" hidden>
       <form id="form-analyze" novalidate>
-        <label class="field">
-          <span class="label">Họ và tên đầy đủ</span>
-          <input name="full" autocomplete="name" placeholder="Nguyễn Minh Anh" required>
-        </label>
         <fieldset class="field">
           <legend>Ngày sinh</legend>
           <div class="dob" data-dob></div>
         </fieldset>
-        <p class="error" role="alert" hidden></p>
+        <label class="field">
+          <span class="label">Họ và tên đầy đủ</span>
+          <input name="full" autocomplete="name" placeholder="VD: Nguyễn Minh Anh" required>
+        </label>
+        <p class="error" role="alert" id="err-analyze" hidden></p>
         <button class="cta" type="submit">Phân tích tên <span aria-hidden="true">✦</span></button>
       </form>
     </section>
@@ -90,13 +90,16 @@
             <h2>Những cái tên hợp số</h2>
             <p class="muted" id="names-sub"></p>
           </div>
-          <label class="filter">
-            <span class="sr-only">Lọc tên</span>
-            <input id="filter" type="search" placeholder="Lọc theo tên, ý nghĩa…">
-          </label>
+          <div class="names-tools">
+            <button id="saved-pill" class="ghost pill" type="button" hidden></button>
+            <label class="filter">
+              <span class="sr-only">Lọc tên</span>
+              <input id="filter" type="search" placeholder="Lọc theo tên, ý nghĩa…">
+            </label>
+          </div>
         </div>
         <div id="names" class="names-grid"></div>
-        <p class="empty muted" hidden>Không có tên nào khớp bộ lọc.</p>
+        <p class="no-match muted" hidden>Không có tên nào khớp bộ lọc.</p>
         <button id="more" class="ghost" type="button">Xem thêm tên</button>
       </div>
 
